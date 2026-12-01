@@ -418,7 +418,7 @@
 
     margin-top: 0;
     overflow: hidden;
-    @include transition(max-height $run ease-in-out, visibility 0ms linear);
+    @include transition(max-height $run cubic-bezier(0, 1, 0, 1), visibility 0ms linear);
     @include transition-delay(0ms, $run);
 
     .filter {
@@ -582,13 +582,14 @@
   .filter {
 
     .child-filters {
-      max-height: 0;
+      max-height: 0px;
       visibility: hidden;
 
       &.open {
-        max-height: 10em;
+        max-height: 1000em;
         visibility: visible;
         @include transition-delay(0ms, 0ms);
+        @include transition-timing-function(ease-in-out, linear);
       }
     }
   }
