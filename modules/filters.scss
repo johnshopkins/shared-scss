@@ -212,7 +212,7 @@
 //[data-filter-group='opento'],
 //[data-filter-group='programlevel'],
 //[data-filter-group='showonly'],
-[data-filter-type='checkbox']{
+:is([data-filter-type='checkbox'], [data-filter-type='radio']) {
 
   a,
   button,
@@ -693,7 +693,7 @@
   //[data-filter-group='opento'],
   //[data-filter-group='programlevel'],
   //[data-filter-group='showonly'],
-  [data-filter-type='checkbox']{
+  :is([data-filter-type='checkbox'], [data-filter-type='radio']) {
 
     .toggle-expand,
     .info button {
