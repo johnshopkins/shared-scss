@@ -452,23 +452,25 @@
 
     input,
     .fa {
-      font-size: $small;
-      padding: #{calc(calc($standard_spacing / 6) / $small)}em;
+      @include jhu-font($size: sm);
+      padding: var(--jhu-spacing-1);
+      // font-size: $small;
+      // padding: #{calc(calc($standard_spacing / 6) / $small)}em;
 
-      @include breakpoint_lap_width() {
-        font-size: $regular;
-        padding: #{calc(calc($standard_spacing / 6) / $regular)}em;
-      }
+      // @include breakpoint_lap_width() {
+      //   font-size: $regular;
+      //   padding: #{calc(calc($standard_spacing / 6) / $regular)}em;
+      // }
 
-      @include breakpoint_desk_width() {
-        font-size: $small;
-        padding: #{calc(calc($standard_spacing / 6) / $small)}em;
-      }
+      // @include breakpoint_desk_width() {
+      //   font-size: $small;
+      //   padding: #{calc(calc($standard_spacing / 6) / $small)}em;
+      // }
 
-      @include breakpoint_wall_width() {
-        font-size: $regular;
-        padding: #{calc(calc($standard_spacing / 6) / $regular)}em;
-      }
+      // @include breakpoint_wall_width() {
+      //   font-size: $regular;
+      //   padding: #{calc(calc($standard_spacing / 6) / $regular)}em;
+      // }
     }
 
     .fa.fa-close {
@@ -484,82 +486,31 @@
 
     input {
       border-width: #{calc($light / $small)}em;
-      padding-left: #{calc($standard_spacing / $small)}em;
+      padding-left: var(--jhu-spacing-4);
       position: relative;
       width: 100%;
-
-      @include breakpoint_lap_width() {
-        border-width: #{calc($light / $regular)}em;
-        padding-left: #{calc($standard_spacing / $regular)}em;
-      }
-
-      @include breakpoint_desk_width() {
-        border-width: #{calc($light / $small)}em;
-        float: none;
-        padding-left: #{calc($standard_spacing / $small)}em;
-      }
-
-      @include breakpoint_wall_width() {
-        border-width: #{calc($light / $regular)}em;
-        padding-left: #{calc($standard_spacing / $regular)}em;
-      }
     }
 
-    .fa {
-      line-height: 115%;
+    // @Eric, daterange is used on current datepickers, not vertex-search datepickers.
+    // Can be removed once all datepickers are updated. 
+    :is(.fa-calendar, [data-filter-type="daterange"] .fa-close) {
+      align-content: center;
+      height: var(--jhu-spacing-4);
       position: absolute;
       text-align: center;
-      top: #{calc($light / $small)}em;
-      width: #{calc($standard_spacing / $small)}em;
+      top: var(--jhu-stroke-light);
+      width: var(--jhu-spacing-4);
       z-index: $stack_positioned;
+    }
 
-      &.fa-calendar {
-        left: #{calc($light / $small)}em;
-      }
+    .fa-calendar {
+      left: var(--jhu-stroke-light);
+    }
 
-      &.fa-close {
-        right: #{calc($light / $small)}em;
-      }
-
-      @include breakpoint_lap_width() {
-        top: #{calc($light / $regular)}em;
-        width: #{calc($standard_spacing / $regular)}em;
-
-        &.fa-calendar {
-          left: #{calc($light / $regular)}em;
-        }
-
-        &.fa-close {
-          right: #{calc($light / $regular)}em;
-        }
-      }
-
-      @include breakpoint_desk_width() {
-
-        top: #{calc($light / $small)}em;
-        width: #{calc($standard_spacing / $small)}em;
-
-        &.fa-calendar {
-          left: #{calc($light / $small)}em;
-        }
-
-        &.fa-close {
-          right: #{calc($light / $small)}em;
-        }
-      }
-
-      @include breakpoint_wall_width() {
-        top: #{calc($light / $regular)}em;
-        width: #{calc($standard_spacing / $regular)}em;
-
-        &.fa-calendar {
-          left: #{calc($light / $regular)}em;
-        }
-
-        &.fa-close {
-          right: #{calc($light / $regular)}em;
-        }
-      }
+    // @Eric, daterange is used on current datepickers, not vertex-search datepickers.
+    // Can be removed once all datepickers are updated. 
+    :is([data-filter-type="daterange"] .fa-close) {
+      right: var(--jhu-stroke-light);
     }
   }
 }
