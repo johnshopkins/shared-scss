@@ -98,7 +98,7 @@ form:where(:not(.search-box, .search-box *, .gsc-search-box, .gsc-search-box-too
     }
 	}
 
-	input:is([type='date'], [type='email'], [type='number'], [type='tel'], [type='text'], [type='time'], [type='url']),
+	input:is([type='date'], [type='email'], [type='number'], [type='search'], [type='tel'], [type='text'], [type='time'], [type='url']),
   select,
   textarea,
   .faq_question {
@@ -115,15 +115,15 @@ form:where(:not(.search-box, .search-box *, .gsc-search-box, .gsc-search-box-too
     }
 	}
 
-  input:is([type='email'], [type='text'], [type='date'], [type='time']),
+  input:is([type='email'], [type='search'], [type='text'], [type='date'], [type='time']),
   textarea,
   .faq_question {
     padding: 0.5em;
   }
 
-  input:is([type="text"], [type="email"]),
-  select {
-    min-height: 2em + ($light * 2);
+  input:is([type='search']) {
+    // normalize sets this to content-box instead
+    box-sizing: border-box;
   }
 
   input {
