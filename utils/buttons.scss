@@ -166,7 +166,7 @@
       @if ($hover-text-color != null) {
         color: var(--button-hover-text-color);
       } @else if ($hover-background-color != null) {
-        @include text-contrast(var(--button-hover-background-color));
+        @include text-contrast($hover-background-color);
         // @if (lightness($hover-background-color) > 50) {
         //   color: $double_black;
         // } @else {
