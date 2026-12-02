@@ -251,10 +251,12 @@
     color: inherit;
     // @include division_colors(color);
     min-height: ($standard_spacing * calc(2 / 3));
+    overflow-x: clip;
     padding: calc($standard_spacing / 6) 0;
     // padding-left: ($standard_spacing / 3) + ($standard_spacing / 12);
     padding-right: calc($standard_spacing / 6) + ($standard_spacing * 0.25);
     text-align: left;
+    text-overflow: ellipsis;
     text-transform: none;
     @include transition(padding-right, padding-left, background-color, color);
     @include transition-duration($sprint, $sprint, $sprint, $sprint);
@@ -354,7 +356,8 @@
 }
 
 [data-filter-group='divisions'] .filter,
-.filter.parent-level {
+.filter.parent-level,
+.input-label-group:has(+ .toggle-expand) {
   padding: 0 ($standard_spacing * calc(2 / 3)) 0 0;
 }
 
@@ -415,11 +418,15 @@
   .child-filters {
     // changed to padding to give room for focus outline - jw
     padding-left: calc($standard_spacing / 3);
-
     margin-top: 0;
     overflow: hidden;
     @include transition(max-height $run cubic-bezier(0, 1, 0, 1), visibility 0ms linear);
     @include transition-delay(0ms, $run);
+
+    // @Eric this targeting can be changed after all filters are using new vertex-search structure
+    :where(.input-label-group:has(+ .toggle-expand) + *) {
+      padding-right: ($standard_spacing * calc(2 / 3));
+    }
 
     .filter {
 

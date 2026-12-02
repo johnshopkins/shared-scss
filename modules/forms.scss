@@ -56,7 +56,7 @@ form:where(:not(.search-box, .search-box *, .gsc-search-box, .gsc-search-box-too
         -webkit-margin-top-collapse: separate;
   		}
 
-      :has( + .filter) {
+      &:has(+ .filter) {
         margin-block-end: 0;
 
         &.rangepicker {
