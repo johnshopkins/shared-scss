@@ -4,13 +4,16 @@
 * {
 
   + .search-box {
-    margin-top: calc($standard_spacing / 3);
+    margin-top: var(--jhu-spacing-2);
   }
 }
 
-form.search-box,
-.search-box form {
-  background-color: $sparta;
+:is(form.search-box, .search-box form) {
+  background-color: var(--jhu-brand-medium-blue);
+}
+
+:is(.search-box, .search-box :is(form, .form_fields)) {
+  width: 100%;
 }
 
 .search-box {
@@ -18,28 +21,20 @@ form.search-box,
   position: relative;
   background-color: transparent;
 
-  &,
-  form,
-  .form_fields {
-    width: 100%;
-  }
-
-  form,
-  .form_fields {
+  :is(form, .form_fields) {
     align-items:stretch;
     display: flex;
     flex-wrap: wrap;
   }
 
-  input[type="text"],
-  button {
-    margin: 0;
+  :is(input[type="text"], button) {
+    @include jhu-font($weight: regular);
+    @include border-radius(0);
     border-style: solid;
-    border-color: $sparta;
-    font-weight: var(--jhu-font-weight-regular); // Changed 03-19-2026
+    border-color: var(--jhu-brand-medium-blue);
     height: auto;
     // line-height: 100%;
-    @include border-radius(0);
+    margin: 0;
 
     + button {
       margin-top: 0 !important;
@@ -47,20 +42,20 @@ form.search-box,
   }
 
   input[type="text"] {
+    @include jhu-font($size: lg);
     @include search_input(stacked);
-    color: $black;
-    background-color: $white;
-    @include font_size(font-size, large);
+    color: var(--jhu-brand-sable);
+    background-color: var(--jhu-brand-white);
 
     &:not(.gsc-input) {
-      @include responsive_ems(min-height, $standard_spacing, regular '/' large);
+      min-height: var(--jhu-spacing-6);
     }
   }
 
   button {
     @include search_button(stacked);
-    background-color: $sparta;
-    color: $white;
+    background-color: var(--jhu-brand-medium-blue);
+    color: var(--jhu-brand-white);
     text-align: center;
     text-transform: uppercase;
     @include transition(background-color, border-color, color);
@@ -68,49 +63,48 @@ form.search-box,
     @include transition-timing-function(ease-in-out, ease-in-out, ease-in-out);
 
     .fa {
-      margin-right: calc($standard_spacing / 12);
       color: inherit !important;
+      margin-right: var(--jhu-spacing-05);
     }
   }
 
   + * {
-    margin-top: calc($standard_spacing / 3);
+    margin-top: var(--jhu-spacing-2);
   }
 }
 
-#googleSearchBox,
-#googleSearchResults {
+:is(#googleSearchBox, #googleSearchResults) {
 
   table {
     border: none;
     outline: none;
   }
 
+  :is(.gsc-search-box, .gsc-search-box :is(td, .gsc-input)) {
+    @include jhu-font($size: medium);
+  }
+
   .gsc-search-box {
-    font-size: $regular;
     margin: 0;
     max-width: unset;
 
-    td,
-    .gsc-input {
+    :is(td, .gsc-input) {
       border: none;
-      font-size: $regular;
       // padding: 0;
     }
 
     td.gsc-input {
-      padding: $semi-bold;
       background-color: var(--jhu-brand-medium-blue);
+      padding: var(--jhu-stroke-semi-bold);
       // padding-right: 0;
     }
 
     input {
 
       &.gsc-input {
+        @include jhu-font($size: lg, $weight: medium);
         background: none !important;
         border-right-width: 0 !important;
-        font-size: $large;
-        font-weight: var(--jhu-font-weight-regular); // Changed 03-19-2026
         height: auto !important;
         // padding: (calc(calc($standard_spacing / 6) / $large) * 1em) (calc(($standard_spacing * 0.25) / $large) * 1em) !important;
 
@@ -143,10 +137,10 @@ form.search-box,
     }
 
     button.gsc-search-button {
-      border-width: 0 (calc($semi-bold / $large) * 1em);
-      font-size: $large;
-      height: calc(2.5em / $large) * 1em;
-      padding: calc($semi-bold / $large) * 1em;
+      @include jhu-font($size: lg);
+      border-width: 0 var(--jhu-stroke-semi-bold);
+      height: var(--jhu-spacing-5);
+      padding: var(--jhu-stroke-semi-bold);
       text-align: center;
 
       svg {
@@ -157,9 +151,8 @@ form.search-box,
     }
   }
 
-  .gsib_a,
-  .gsib_b {
-    font-size: $regular;
+  :is(.gsib_a, .gsib_b) {
+    @include jhu-font($size: md);
   }
 
   // .gsst_b {
@@ -171,12 +164,11 @@ form.search-box,
   //   font-size: $large !important;
   //   padding: (calc(($standard_spacing * 0.125) / $large) * 1em) (calc(($standard_spacing * 0.125) / $large) * 1em) 0 !important;
 
-    &:focus,
-    &:hover {
+    &:is(:focus, :hover) {
       background: transparent;
 
       .gscb_a {
-        color: $black;
+        color: var(--jhu-brand-sable);
       }
     }
 
@@ -191,22 +183,20 @@ form.search-box,
   // }
 }
 
-.no-js,
-.no-touchevents {
+:is(.no-js, .no-touchevents) {
 
   .search-box {
 
     button {
 
-      &:focus,
-      &:hover {
-        background-color: $logo_blue;
-        border-color: $sparta;
-        color: $white !important;
+      &:is(:focus, :hover) {
+        background-color: var(--jhu-brand-heritage-blue);
+        border-color: var(--jhu-brand-medium-blue);
+        color: var(--jhu-brand-white) !important;
       }
 
       &:active {
-        background-color: $black;
+        background-color: var(--jhu-brand-sable);
       }
     }
   }
