@@ -42,7 +42,7 @@
   }
 
   input[type="text"] {
-    @include jhu-font($size: lg);
+    @include jhu-font($family: sans, $size: lg);
     @include search_input(stacked);
     color: var(--jhu-brand-sable);
     background-color: var(--jhu-brand-white);
