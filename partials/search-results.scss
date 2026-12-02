@@ -547,16 +547,17 @@ ul.pagination {
 
     &.gsc-tabhActive,
     &.gsc-refinementhActive {
+      @include jhu-font($weight: bold);
       background: transparent;
-      border-color: $double_black;
-      color: $double_black;
+      border-color: var(--jhu-brand-heritage-blue);
+      color: var(--jhu-brand-heritage-blue);
     }
 
     &.gsc-tabhInactive,
     &.gsc-refinementhInactive {
-      background: $gray1;
-      border-color: $black;
-      color: $black;
+      background: transparent;
+      border-color: var(--jhu-grayscale-50);
+      color: var(--jhu-grayscale-50);
     }
 
   }

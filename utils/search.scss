@@ -1,104 +1,56 @@
+@use '../../../../node_modules/@johnshopkins/jhu-wds/src/shared/scss/utils/main' as *;
 @use '../variables/main' as *;
 @use 'mixins' as *;
 
 @mixin search_input($layout, $input-ratio: 8 of 12, $font-size: large) {
   $input-column-width: nth($input-ratio, 1);
   $context: nth($input-ratio, -1);
-  
-  @include responsive_ems(border-width, $semi-bold, regular '/' $font-size);
-  @include font_size(font-size, $font-size);
+
+  @include jhu-font($size: $font-size);
+  border-width: var(--jhu-stroke-semi-bold);
   height: auto;
   margin: 0;
-  padding: 0;
-  @include responsive_ems(padding-left, ($standard_spacing * 0.25), regular '/' $font-size);
-  @include responsive_ems(padding-right, ($standard_spacing * 0.25), regular '/' $font-size);
+  padding: 0 var(--jhu-spacing-105);
 
   &:not(.gsc-input) {
-    @include responsive_ems(min-height, $standard_spacing, regular '/' $font-size);
+    min-height: var(--jhu-spacing-6);
   }
 
   @if $layout == stacked {
-    // border-width: #{$semi-bold / $large}em; // math for font size
-    // border-right-width: #{$semi-bold / $large}em; // font size math
-    @include responsive_ems(border-bottom-width, 0, regular '/' $font-size);
-    @include responsive_ems(border-right-width, $semi-bold, regular '/' $font-size);
-    // flex-basis: 100%;
+    border-bottom-width: 0;
+    border-right-width: var(--jhu-stroke-semi-bold);
     float: none;
-    // padding: ((0.375em + (0.375em / 2)) / 1.25) (0.75em / 1.25); // math for font size
-    // @include responsive_ems(padding-bottom, ($semi-bold + ($semi-bold * 0.5)), regular '/' $font-size);
-    // @include responsive_ems(padding-top, ($semi-bold + ($semi-bold * 0.5)), regular '/' $font-size);
     width: 100%;
 
   } @else {
-    // border-width: #{$semi-bold / $large}em; // math for font size
-    // @include responsive_ems(border-width, $semi-bold, regular '/' $font-size);
-    // border-right-width: 0;
-    // border-bottom-width: #{$semi-bold / $large}em; // font size math
-    @include responsive_ems(border-bottom-width, $semi-bold, regular '/' $font-size);
-    @include responsive_ems(border-right-width, 0, regular '/' $font-size);
-    // flex-basis: get_span_width($input-column-width of $context);
+    border-bottom-width: var(--jhu-stroke-semi-bold);
+    border-right-width: 0;
     float: left;
-    // padding: #{($standard_spacing / 8) / $large}em #{($standard_spacing / 4) / $large}em; // math for font size
-    // @include responsive_ems(padding-bottom, ($standard_spacing * 0.125), regular '/' $font-size);
-    // @include responsive_ems(padding-left, ($standard_spacing * 0.25), regular '/' $font-size);
-    // @include responsive_ems(padding-right, ($standard_spacing * 0.25), regular '/' $font-size);
-    // @include responsive_ems(padding-top, ($standard_spacing * 0.125), regular '/' $font-size);
     width: get_span_width($input-column-width of $context);
   }
 }
 
-@mixin search_button($layout, $button-ratio: 4 of 12, $font-size: regular) {
+@mixin search_button($layout, $button-ratio: 4 of 12, $font-size: medium) {
   $button-column-width: nth($button-ratio, 1);
   $context: nth($button-ratio, -1);
   
-  @include responsive_ems(border-width, $semi-bold, regular '/' $font-size);
+  @include jhu-font($size: $font-size);
+  border-width: var(--jhu-stroke-semi-bold);
   height: auto;
-  @include font_size(font-size, $font-size);
-  @include responsive_ems(min-height, $standard_spacing, regular '/' $font-size);
-  @include responsive_ems(padding-bottom, ($standard_spacing * 0.125), regular '/' $font-size);
-  @include responsive_ems(padding-left, ($standard_spacing * 0.25), regular '/' $font-size);
-  @include responsive_ems(padding-right, ($standard_spacing * 0.25), regular '/' $font-size);
-  @include responsive_ems(padding-top, ($standard_spacing * 0.125), regular '/' $font-size);
+  min-height: var(--jhu-spacing-6);
+  padding: var(--jhu-spacing-075) var(--jhu-spacing-105);
 
   @if $layout == stacked {
-    // border-width: #{$semi-bold / $large}em; // math for font size
-    // flex-basis: 100%;
     float: none;
-    // font-size: $large;
-    // line-height: #{($standard_spacing / 2) / $large}em; //font-math
-    // @include responsive_ems(line-height, ($standard_spacing * 0.5), regular '/' $font-size);
-    // min-height is padding-top + padding-bottom + border-top + border-bottom + line-height
-    // it is set like this to eliminate any variation between browsers accepting the
-    // application of line-height to inputs and buttons. It's crap but it works.
-    // Target height in this case is $standard_spacing value but is not required.
-    // min-height: #{calc(((($standard_spacing * 0.125) * 2) + ($semi-bold * 2) + ($standard_spacing * 0.5)) / $large)}em; // font-size math
-    // @include responsive_ems(min-height, ((($standard_spacing * 0.125) * 2) + ($semi-bold * 2) + ($standard_spacing * 0.5)), regular '/' $font-size);
-    // padding: #{($standard_spacing / 8) / $large}em 0; // math for font size
-    // @include responsive_ems(padding, ($standard_spacing * 0.125), regular '/' $font-size);
-    // padding-left: 0;
-    // padding-right: 0;
     width: 100%;
 
   } @else {
-    // border-width: #{calc($semi-bold / $regular)}em; // math for font size
-    // border-left-width: 0;
-    // flex-basis: get_span_width($button-column-width of $context);
     float: right;
-    // font-size: $regular;
-    // Height is padding-top + padding-bottom + border-top + border-bottom + line-height
-    // it is set like this to eliminate any variation between browsers accepting the
-    // application of line-height to inputs and buttons. It's crap but it works.
-    // Target height in this case is $standard_spacing value but is not required.
-    // min-height: #{calc(((($standard_spacing * 0.125) * 2) + ($semi-bold * 2) + ($standard_spacing * 0.5)) / $regular)}em; // font-size math
-    // line-height: #{calc(($standard_spacing * 0.5) / $regular)}em; //font-math
-    // min-height: 0;
-    // padding: #{calc(($standard_spacing * 0.125) / $regular)}em; // math for font size
-    // padding-left: #{(($standard_spacing / 8) + $semi-bold) / $regular}em; // math for font size
     width: get_span_width($button-column-width of $context);
   }
 }
 
-@mixin search_box($layout: aisde, $input-ratio: 8 of 12, $input-font-size: large, $button-font-size: regular) {
+@mixin search_box($layout: aisde, $input-ratio: null, $input-font-size: null, $button-font-size: null) {
   $input-column-width: nth($input-ratio, 1);
   $context: nth($input-ratio, -1);
   $button-column-width: $context - nth($input-ratio, 1);
