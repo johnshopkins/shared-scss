@@ -38,7 +38,7 @@
 
   // Sets the width of .thumbnail in the teaser_ratio() mixin
   --teaser-aside-image-width: 30%;
-  --teaser-stacked-image-width: auto;
+  --teaser-stacked-image-width: 100%;
 
   // Sets the width of .text in the teaser_ratio() mixin
   --teaser-aside-text-width: calc(70% - (var(--teaser-column-gap) * var(--teaser-column-gap-modifier)) - var(--teaser-aside-bias-offset));
