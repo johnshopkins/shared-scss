@@ -421,7 +421,7 @@
   @if ($image == 'none') {
     --teaser-image-display: none;
     --teaser-image-active: 0;
-  } @else {
+  } @else if ($image != null) {
     --teaser-image-display: var(--teaser-image-display-default-value);
     --teaser-image-active: 1;
     @if ($image == 'landscape') {
